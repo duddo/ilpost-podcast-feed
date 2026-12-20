@@ -87,6 +87,33 @@ func FetchPodcastList(cookies []*http.Cookie) (PodcastListResponse, error) {
 	return response, nil
 }
 
+// FetchHomepage fetches the home screen of the Il Post app. It is an internal
+// endpoint, not meant for third parties, so its format may change without notice.
+func FetchHomepage() (HomepageResponse, error) {
+	var response HomepageResponse
+
+	url := BaseURL + "/podcast/v1/bff/hp"
+	resp, err := http.Get(url)
+	if err != nil {
+		return response, fmt.Errorf("can't make GET request %s: %s", url, err.Error())
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return response, fmt.Errorf("received status code %s from %s", http.StatusText(resp.StatusCode), url)
+	}
+
+	if err := json.NewDecoder(resp.Body).Decode(&response); err != nil {
+		return response, fmt.Errorf("can't decode JSON of GET request %s: %s", url, err.Error())
+	}
+
+	if response.Data == nil {
+		return response, fmt.Errorf("empty data on response from %s", url)
+	}
+
+	return response, nil
+}
+
 func FetchPodcastEpisodes(cookies []*http.Cookie, slug string, page int, perPage int) (PodcastEpisodesResponse, error) {
 	var response PodcastEpisodesResponse
 

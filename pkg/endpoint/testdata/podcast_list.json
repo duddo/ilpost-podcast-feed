@@ -1,0 +1,11 @@
+{
+  "data": [
+    {"title": "Zeta Vecchio", "slug": "zeta-vecchio", "share_url": "https://www.ilpost.it/podcasts/zeta-vecchio/", "meta": {"cyclicalitytype": "archiviato"}},
+    {"title": "Morning", "slug": "morning", "share_url": "https://www.ilpost.it/podcasts/morning/", "meta": {"cyclicalitytype": "periodico"}},
+    {"title": "", "slug": "senza-titolo", "share_url": ""},
+    {"title": "Senza Data", "slug": "senza-data", "share_url": "https://www.ilpost.it/podcasts/senza-data/"},
+    {"title": "Archiviato", "slug": "archiviato", "share_url": "https://www.ilpost.it/podcasts/archiviato/"},
+    {"title": "Alfa Stesso Giorno", "slug": "alfa", "share_url": "https://www.ilpost.it/podcasts/alfa/"},
+    {"title": "Beta Stesso Giorno", "slug": "beta", "share_url": "https://www.ilpost.it/podcasts/beta/"}
+  ]
+}

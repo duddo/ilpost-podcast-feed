@@ -8,5 +8,5 @@ import (
 func main() {
 	log.Printf("IlPost Podcast Feed %s", Version)
 
-	endpoint.StartServer()
+	endpoint.StartServer(Version)
 }

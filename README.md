@@ -16,8 +16,13 @@ yourself.
 ## Usage
 
 * `/` home page with the list of podcasts
-* `/podcast-list` podcast list as JSON
+* `/version` server version as JSON
+* `/podcast-list` podcast list as JSON, newest first: `last_episode` is the date of the latest episode, `archived` tells whether Il Post marks it as archived
 * `/feed?podcast-name=<slug>` RSS feed of a podcast (Basic auth with your ilpost.it username and password)
+
+The latest episode dates and the archive come from `/podcast/v1/bff/hp`, the
+endpoint behind the home screen of the Il Post app. It is not a public API: if
+it changes or fails, the list falls back to alphabetical order without dates.
 
 ## Build and run
 
@@ -48,7 +53,7 @@ A sample unit is in `packaging/systemd/ilpost.service`:
 # TODO
 * add link for itunes on index.html
 * add my user-agent when getting ilpost api so they recognize us
-* refactor the /test endpoint by putting the testdata in go:embed bordone.json (and move it to testdata folder)
+* refactor the /test endpoint by putting the testdata in 'go:embed bordone.json' (and move it to testdata folder)
 * review tester reports
     * review https://www.castfeedvalidator.com/validate.php?url=https://ilpost-feed.totaro.net/test
     * review https://validator.w3.org/feed/check.cgi?url=https://ilpost-feed.totaro.net/test
@@ -57,4 +62,4 @@ A sample unit is in `packaging/systemd/ilpost.service`:
 * index cookie cache also by hashed pwd
 * protect CookieCache with mutex
 * deploy to docker
-* show version number on the home
+* update go version

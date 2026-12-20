@@ -4,16 +4,22 @@ import "time"
 
 // === list ===
 type Podcast struct {
-	Author      string `json:"author"`
-	Count       int    `json:"count"`
-	Description string `json:"description"`
-	ID          int    `json:"id"`
-	Image       string `json:"image"`
-	ImageWeb    string `json:"image_web"`
-	Object      string `json:"object"`
-	ShareURL    string `json:"share_url"`
-	Slug        string `json:"slug"`
-	Title       string `json:"title"`
+	Author      string      `json:"author"`
+	Count       int         `json:"count"`
+	Description string      `json:"description"`
+	ID          int         `json:"id"`
+	Image       string      `json:"image"`
+	ImageWeb    string      `json:"image_web"`
+	Object      string      `json:"object"`
+	ShareURL    string      `json:"share_url"`
+	Slug        string      `json:"slug"`
+	Title       string      `json:"title"`
+	Meta        PodcastMeta `json:"meta"`
+}
+
+// PodcastMeta maps only the fields of the podcast meta we use.
+type PodcastMeta struct {
+	CyclicalityType string `json:"cyclicalitytype"` // e.g. "periodico", "monografico", "archiviato"
 }
 
 type PodcastListResponse struct {
@@ -91,4 +97,28 @@ type Meta struct {
 	Cyclicality      string `json:"cyclicality,omitempty"`
 	Evidenza         string `json:"evidenza,omitempty"`
 	CyclicalityType  string `json:"cyclicalitytype,omitempty"`
+}
+
+// === homepage (bff/hp) ===
+
+// HomepageResponse is the response of /podcast/v1/bff/hp, the endpoint that
+// backs the home screen of the Il Post app. Only the fields we need are mapped.
+type HomepageResponse struct {
+	Data []HomepageSection `json:"data"`
+}
+
+// HomepageSection is a block of the home screen, identified by Key
+// (e.g. "all_podcasts", "archivio").
+type HomepageSection struct {
+	Key  string            `json:"key"`
+	Data []HomepageEpisode `json:"data"`
+}
+
+type HomepageEpisode struct {
+	Date   time.Time      `json:"date"`
+	Parent HomepageParent `json:"parent"`
+}
+
+type HomepageParent struct {
+	Slug string `json:"slug"`
 }

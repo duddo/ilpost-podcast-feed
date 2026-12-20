@@ -2,6 +2,7 @@ package endpoint
 
 import (
 	"encoding/xml"
+	"time"
 )
 
 // === RSS Podcast feed structures ===
@@ -73,4 +74,7 @@ type Podcast struct {
 	Title string `json:"title"` // The title of the channel
 	URL   string `json:"url"`   // The URL of the channel
 	Feed  string `json:"feed"`  // The feed URL of the channel
+
+	LastEpisode *time.Time `json:"last_episode,omitempty"` // Publication date of the latest episode, if known
+	Archived    bool       `json:"archived"`               // Il Post lists the podcast in its archive
 }
