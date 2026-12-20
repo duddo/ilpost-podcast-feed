@@ -68,6 +68,19 @@ func basicAuth(cookieCache *CookieCache, next appHandler) appHandler {
 	}
 }
 
+func versionHandler(version string) appHandler {
+	return func(w http.ResponseWriter, _ *http.Request) *appError {
+		w.Header().Set("Content-Type", "application/json")
+
+		err := json.NewEncoder(w).Encode(map[string]string{"version": version})
+		if err != nil {
+			return &appError{err, "Can't write response", http.StatusInternalServerError}
+		}
+
+		return nil
+	}
+}
+
 func podcastListHandler(w http.ResponseWriter, _ *http.Request) *appError {
 	// The homepage only adds the latest episode dates: fetch it alongside the list
 	// and carry on without it if it fails.

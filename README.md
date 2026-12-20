@@ -16,6 +16,7 @@ yourself.
 ## Usage
 
 * `/` home page with the list of podcasts
+* `/version` server version as JSON
 * `/podcast-list` podcast list as JSON, newest first: `last_episode` is the date of the latest episode, `archived` tells whether Il Post marks it as archived
 * `/feed?podcast-name=<slug>` RSS feed of a podcast (Basic auth with your ilpost.it username and password)
 
@@ -61,5 +62,4 @@ A sample unit is in `packaging/systemd/ilpost.service`:
 * index cookie cache also by hashed pwd
 * protect CookieCache with mutex
 * deploy to docker
-* show version number on the home
 * update go version

@@ -11,9 +11,10 @@ import (
 	ilpostapi "ilpost-podcast-feed/pkg/ilpost_api"
 )
 
-func StartServer() {
+func StartServer(version string) {
 	var cookieCache = make(CookieCache)
 
+	http.Handle("/version", appHandler(versionHandler(version)))
 	http.Handle("/podcast-list", appHandler(podcastListHandler))
 	http.Handle("/feed", basicAuth(&cookieCache, feedHandler))
 	http.Handle("/test", appHandler(testHandler))

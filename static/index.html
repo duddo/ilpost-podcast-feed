@@ -64,6 +64,7 @@
 
   <footer>
     <p>Creato con ❤️ da Davide Totaro</p>
+    <p><small id="version"></small></p>
   </footer>
 
   <script>
@@ -148,9 +149,22 @@
             });
     }
 
-    // Quando la pagina è pronta, effettua il fetch dei canali
+    // Mostra la versione del server nel footer
+    function fetchVersion() {
+        fetch('/version')
+            .then(response => response.json())
+            .then(data => {
+                document.querySelector('#version').textContent = data.version;
+            })
+            .catch(error => {
+                console.error('Errore durante il caricamento della versione:', error);
+            });
+    }
+
+    // Quando la pagina è pronta, effettua il fetch dei canali e della versione
     window.onload = function() {
         fetchChannels();
+        fetchVersion();
     };
   </script>
 </body>
