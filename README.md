@@ -16,8 +16,12 @@ yourself.
 ## Usage
 
 * `/` home page with the list of podcasts
-* `/podcast-list` podcast list as JSON
+* `/podcast-list` podcast list as JSON, newest first: `last_episode` is the date of the latest episode, `archived` tells whether Il Post marks it as archived
 * `/feed?podcast-name=<slug>` RSS feed of a podcast (Basic auth with your ilpost.it username and password)
+
+The latest episode dates and the archive come from `/podcast/v1/bff/hp`, the
+endpoint behind the home screen of the Il Post app. It is not a public API: if
+it changes or fails, the list falls back to alphabetical order without dates.
 
 ## Build and run
 
